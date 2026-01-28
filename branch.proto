@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+service Branch {
+
+    rpc Query (Amount) returns (Status) {}
+
+    rpc Withdraw (Amount) returns (Status) {}
+
+    rpc Deposit (Amount) returns (Status) {}
+
+    rpc Propogate_Withdraw (Amount) returns (Status) {}
+
+    rpc Propogate_Deposit (Amount) returns (Status) {}
+}
+
+message Amount {
+    int32 money = 1;
+}
+
+message Status {
+    string result = 1;
+    int32 balance = 2;
+}
